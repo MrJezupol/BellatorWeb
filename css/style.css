@@ -738,6 +738,140 @@ a:hover {
   }
 }
 
+/* ========== RULES GROUPS ========== */
+.rules-group {
+  margin-bottom: 32px;
+}
+
+.rules-group-header {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--red);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ========== MISSION TABLE ========== */
+.mission-category {
+  margin-bottom: 40px;
+}
+
+.mission-category-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mission-cat-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.mission-cat-badge.starter { background: #c0392b; color: #fff; }
+.mission-cat-badge.weapon { background: #d4a017; color: #000; }
+.mission-cat-badge.central { background: #2c3e50; color: #fff; }
+.mission-cat-badge.board { background: #555; color: #fff; }
+.mission-cat-badge.weekly { background: #8e44ad; color: #fff; }
+.mission-cat-badge.build { background: #27ae60; color: #fff; }
+.mission-cat-badge.craft { background: #2980b9; color: #fff; }
+.mission-cat-badge.mil { background: #7f8c37; color: #fff; }
+.mission-cat-badge.endgame { background: #c0392b; color: #fff; }
+
+.mission-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mission-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px 110px;
+  gap: 0;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.15s;
+}
+
+.mission-row:last-child {
+  border-bottom: none;
+}
+
+.mission-row:hover:not(.header) {
+  background: var(--bg-card);
+}
+
+.mission-row.header {
+  background: var(--bg-card);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.col-npc {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.col-name {
+  color: var(--text-primary);
+}
+
+.col-diff {
+  text-align: center;
+  font-weight: 600;
+}
+
+.col-type {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.diff-bambi {
+  color: var(--text-muted);
+}
+
+.diff-adv {
+  color: var(--gold);
+}
+
+@media (max-width: 768px) {
+  .mission-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+  .mission-row.header {
+    display: none;
+  }
+  .col-npc, .col-name, .col-diff, .col-type {
+    text-align: left;
+  }
+  .col-diff, .col-type {
+    display: inline-block;
+    width: auto;
+  }
+  .col-diff::before { content: "Dificultad: "; color: var(--text-muted); font-weight: 400; }
+  .col-type::before { content: "Tipo: "; color: var(--text-muted); font-weight: 400; }
+}
+
 /* ========== ANIMATIONS ========== */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
