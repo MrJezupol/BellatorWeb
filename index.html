@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bellator | Servidor DayZ</title>
+  <link rel="icon" type="image/png" href="assets/images/Bellator_Sinfondo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ─── HAMBURGER ─── -->
+  <button class="hamburger" id="hamburger" aria-label="Menú">&#9776;</button>
+
+  <!-- ─── OVERLAY ─── -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="assets/images/Bellator_Sinfondo.png" alt="Bellator">
+      <h1>Bellator</h1>
+      <span>Servidor DayZ</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Navegación</div>
+
+      <a class="nav-item active" data-page="page-home">
+        <span class="icon">🏠</span> Sobre nosotros
+      </a>
+      <a class="nav-item" data-page="page-normas">
+        <span class="icon">📜</span> Normas
+      </a>
+      <a class="nav-item" data-page="page-guias">
+        <span class="icon">📖</span> Guías
+      </a>
+      <a class="nav-item" data-page="page-misiones">
+        <span class="icon">⚔️</span> Misiones
+      </a>
+      <a class="nav-item" data-page="page-donaciones">
+        <span class="icon">🎁</span> Donaciones
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-sidebar btn-discord" onclick="window.open('https://discord.gg/bellator','_blank')">
+        💬 Discord
+      </button>
+      <button class="btn-sidebar btn-ip" id="btn-ip">
+        📋 Copiar IP
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="main">
+
+    <!-- ════════════════════════════════ -->
+    <!-- SOBRE NOSOTROS                  -->
+    <!-- ════════════════════════════════ -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">COMUNIDAD DAYZ</div>
+          <h2>Servidor <span>Bellator</span></h2>
+          <p>
+            Bienvenido a Bellator, un servidor DayZ Hardcore con enfoque en
+            supervivencia realista, PvP equilibrado y una comunidad activa.
+            Únete a la lucha por la supervivencia en Chernarus.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.querySelector('[data-page=page-donaciones]').click()">
+              🎁 Ver donaciones
+            </button>
+            <button class="btn btn-outline" onclick="document.querySelector('#btn-ip').click()">
+              📋 Copiar IP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Server info -->
+        <div class="server-info">
+          <div class="info-item">
+            <div class="label">Estado</div>
+            <div class="value">
+              <span class="status-indicator">
+                <span class="status-dot online" id="status-dot"></span>
+                <span id="status-text">Online</span>
+              </span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="label">Jugadores</div>
+            <div class="value" id="players-count">--/60</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Versión</div>
+            <div class="value">1.26</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Restart</div>
+            <div class="value">Cada 4h</div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="section-title">
+          <span class="accent"></span>
+          ¿Por qué Bellator?
+        </div>
+        <div class="section-subtitle">Lo que hace único a nuestro servidor</div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">⚔️</div>
+            <h3>PvP Hardcore</h3>
+            <p>Combates realistas con daño ajustado para una experiencia intensa y justa.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏗️</div>
+            <h3>Base Building</h3>
+            <p>Sistema de construcción mejorado con más opciones y durabilidad.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Economía</h3>
+            <p>Sistema económico con traders, moneda y comercio entre jugadores.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Eventos</h3>
+            <p>Eventos semanales organizados por el staff con premios exclusivos.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Anti-Cheat</h3>
+            <p>Protección activa contra tramposos con sistema de reportes.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>Comunidad</h3>
+            <p>Comunidad activa en Discord con eventos, sorteos y soporte.</p>
+          </div>
+        </div>
+
+        <!-- Staff -->
+        <div class="section-title" style="margin-top: 48px;">
+          <span class="accent"></span>
+          Equipo Bellator
+        </div>
+        <div class="section-subtitle">Conoce a los encargados del servidor</div>
+
+        <div class="staff-grid">
+          <div class="staff-card">
+            <img src="assets/images/Bellator_Dorado.png" alt="Owner" class="staff-avatar gold">
+            <h4>Killer</h4>
+            <div class="staff-role owner">✦ Owner</div>
+          </div>
+          <div class="staff-card">
+            <img src="assets/images/Bellator_Plata.png" alt="Admin" class="staff-avatar silver">
+            <h4>Shadow</h4>
+            <div class="staff-role admin">◆ Admin</div>
+          </div>
+          <div class="staff-card">
+            <img src="assets/images/Bellator_Plata.png" alt="Admin" class="staff-avatar silver">
+            <h4>Viper</h4>
+            <div class="staff-role admin">◆ Admin</div>
+          </div>
+          <div class="staff-card">
+            <img src="assets/images/Bellator_Bronce.png" alt="Mod" class="staff-avatar bronze">
+            <h4>Ghost</h4>
+            <div class="staff-role mod">◇ Moderador</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- NORMAS                          -->
+    <!-- ════════════════════════════════ -->
+    <section class="page" id="page-normas">
+      <div class="page-header">
+        <div class="breadcrumb">Bellator / <span>Normas</span></div>
+        <h2>📜 Normas del servidor</h2>
+      </div>
+      <div class="content">
+        <p class="section-subtitle">
+          El incumplimiento de estas normas puede resultar en sanciones temporales o permanentes.
+          Lee atentamente cada regla antes de jugar.
+        </p>
+
+        <ul class="rules-list">
+          <li>
+            <span class="rule-num">01.</span>
+            Respeto absoluto a todos los jugadores. No se tolera discriminación, acoso ni insultos graves.
+          </li>
+          <li>
+            <span class="rule-num">02.</span>
+            Prohibido el uso de cheats, exploits, hacks o cualquier programa de terceros que otorgue ventaja.
+          </li>
+          <li>
+            <span class="rule-num">03.</span>
+            No combat logging. Abandonar el servidor durante un combate está estrictamente prohibido.
+          </li>
+          <li>
+            <span class="rule-num">04.</span>
+            Prohibido el metagaming. No uses información fuera del juego para obtener ventaja.
+          </li>
+          <li>
+            <span class="rule-num">05.</span>
+            No roof camping. No acampar en azoteas o posiciones elevadas durante períodos prolongados.
+          </li>
+          <li>
+            <span class="rule-num">06.</span>
+            El base building debe ser realista. No construir en carreteras, puntos de interés o dentro de edificios.
+          </li>
+          <li>
+            <span class="rule-num">07.</span>
+            Prohibido el duping de items. Cualquier duplicación será sancionada con ban permanente.
+          </li>
+          <li>
+            <span class="rule-num">08.</span>
+            No está permitido atacar en zonas seguras (safe zones). Respeta los puntos marcados en el mapa.
+          </li>
+          <li>
+            <span class="rule-num">09.</span>
+            Uso obligatorio de micrófono en Discord para eventos organizados por el staff.
+          </li>
+          <li>
+            <span class="rule-num">10.</span>
+            Cualquier disputa entre jugadores debe resolverse con respeto. Si no es posible, contacta a un moderador.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- GUÍAS                           -->
+    <!-- ════════════════════════════════ -->
+    <section class="page" id="page-guias">
+      <div class="page-header">
+        <div class="breadcrumb">Bellator / <span>Guías</span></div>
+        <h2>📖 Guías y tutoriales</h2>
+      </div>
+      <div class="content">
+        <p class="section-subtitle">
+          Todo lo que necesitas saber para empezar y dominar Bellator.
+        </p>
+
+        <div class="guide-card">
+          <h3>🚀 Primeros pasos</h3>
+          <p>
+            Al spawnear, tu prioridad es encontrar agua, comida y armas básicas.
+            Dirígete a la costa y saquea casas pequeñas. Evita ciudades grandes
+            al principio. Únete a nuestro Discord para encontrar aliados.
+          </p>
+          <div class="guide-meta">Actualizado: Julio 2026</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>🏗️ Construcción de bases</h3>
+          <p>
+            Para construir necesitas un hacha y materiales. Busca árboles para
+            madera y chatarra en zonas industriales. Elige ubicaciones ocultas
+            lejos de caminos principales. No construyas en puntos de interés.
+          </p>
+          <div class="guide-meta">Actualizado: Junio 2026</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>💰 Sistema económico</h3>
+          <p>
+            Puedes vender objetos a los traders repartidos por el mapa.
+            La moneda del servidor son las latas de alimentos en mal estado.
+            Cada trader tiene precios diferentes, compara antes de vender.
+          </p>
+          <div class="guide-meta">Actualizado: Julio 2026</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>⚔️ Combate PvP</h3>
+          <p>
+            El daño está ajustado para ser realista. Un tiro en la cabeza es
+            letal. Usa cobertura, escucha los pasos y coordina con tu equipo.
+            No hay marcadores de equipo, así que comunícate constantemente.
+          </p>
+          <div class="guide-meta">Actualizado: Junio 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- MISIONES                        -->
+    <!-- ════════════════════════════════ -->
+    <section class="page" id="page-misiones">
+      <div class="page-header">
+        <div class="breadcrumb">Bellator / <span>Misiones</span></div>
+        <h2>⚔️ Misiones y eventos</h2>
+      </div>
+      <div class="content">
+        <p class="section-subtitle">
+          Participa en misiones diarias y eventos semanales para ganar recompensas exclusivas.
+        </p>
+
+        <div class="guide-card" style="border-left: 3px solid var(--gold);">
+          <h3>🔥 Evento activo: Caza del Boss</h3>
+          <p>
+            Un boss ha sido avistado en el noroeste del mapa. Derrota al jefe
+            y sus secuaces para obtener loot legendario. El evento termina en
+            3 días. Coordina con otros jugadores en Discord.
+          </p>
+          <div class="guide-meta">⏳ Finaliza en 3 días • Recompensa: Loot legendario</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>📦 Suministros aéreos</h3>
+          <p>
+            Cada 2 horas caen suministros en ubicaciones aleatorias del mapa.
+            Los suministros contienen armas, munición y medicina de alto nivel.
+            Prepárate para el combate, otros jugadores también irán por ellos.
+          </p>
+          <div class="guide-meta">⏱ Cada 2 horas • Aleatorio</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>🏴‍☠️ Asalto a la base enemiga</h3>
+          <p>
+            Evento semanal donde los jugadores deben asaltar una base controlada
+            por NPCs. El equipo que logre capturar la base recibe recompensas
+            para todo el grupo.
+          </p>
+          <div class="guide-meta">📅 Sábados 20:00 • Equipos de 4 jugadores</div>
+        </div>
+
+        <div class="guide-card">
+          <h3>🏃 Carrera de la muerte</h3>
+          <p>
+            Circuito de obstáculos con trampas y zombies. El primero en llegar
+            a la meta gana un premio especial. La inscripción es gratuita pero
+            el seguro de vida no está incluido.
+          </p>
+          <div class="guide-meta">📅 Domingos 18:00 • Máximo 16 participantes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- DONACIONES                      -->
+    <!-- ════════════════════════════════ -->
+    <section class="page" id="page-donaciones">
+      <div class="page-header">
+        <div class="breadcrumb">Bellator / <span>Donaciones</span></div>
+        <h2>🎁 Donaciones</h2>
+      </div>
+      <div class="content">
+        <p class="section-subtitle">
+          Las donaciones ayudan a mantener el servidor activo y mejorar la experiencia
+          de todos los jugadores. Los beneficios son cosméticos y no afectan al
+          equilibrio del juego.
+        </p>
+
+        <div class="donation-tiers">
+          <div class="tier-card">
+            <div class="tier-name">Bronce</div>
+            <div class="tier-price">5€ <span>/ mes</span></div>
+            <ul class="tier-features">
+              <li>Rol exclusivo en Discord</li>
+              <li>Color en el chat del servidor</li>
+              <li>Acceso a sala VIP en Discord</li>
+            </ul>
+            <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="window.open('https://discord.gg/bellator','_blank')">
+              Donar
+            </button>
+          </div>
+
+          <div class="tier-card featured">
+            <div class="tier-name">Plata</div>
+            <div class="tier-price">10€ <span>/ mes</span></div>
+            <ul class="tier-features">
+              <li>Todo lo de Bronce</li>
+              <li>Skin personalizada en juego</li>
+              <li>Prioridad en cola del servidor</li>
+              <li>Acceso a eventos exclusivos</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="window.open('https://discord.gg/bellator','_blank')">
+              Donar
+            </button>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-name">Oro</div>
+            <div class="tier-price">20€ <span>/ mes</span></div>
+            <ul class="tier-features">
+              <li>Todo lo de Plata</li>
+              <li>Base starter pack</li>
+              <li>Loot semanal exclusivo</li>
+              <li>Rol de donador destacado</li>
+              <li>Voto en decisiones de la comunidad</li>
+            </ul>
+            <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="window.open('https://discord.gg/bellator','_blank')">
+              Donar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
