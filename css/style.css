@@ -1,21 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* ─── TIPOGRAFÍA ─── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
 
+/* ─── VARIABLES - Paleta industrial (placas metal atornilladas) ─── */
 :root {
-  --bg-primary: #0d0d0d;
-  --bg-secondary: #111111;
-  --bg-card: #1a1a1a;
-  --bg-sidebar: #080808;
-  --bg-sidebar-hover: #1a1a1a;
-  --border-color: #222;
-  --text-primary: #e0e0e0;
-  --text-secondary: #888;
-  --text-muted: #555;
-  --red: #c0392b;
-  --red-hover: #e74c3c;
-  --red-dark: #8a1f1a;
+  --bg-primary: #14171a;
+  --bg-secondary: #1c2023;
+  --bg-card: #262b2f;
+  --bg-sidebar: #111314;
+  --bg-sidebar-hover: #1c2023;
+  --border-color: #363c41;
+  --text-primary: #e8ecef;
+  --text-secondary: #9aa5ab;
+  --text-muted: #5b6a74;
+  --accent: #5b83a3;
+  --accent-hover: #7ea6c4;
+  --accent-text: #0d1a22;
   --gold: #d4a017;
   --gold-light: #f0c040;
-  --accent-blue: #2c3e50;
+  --admin: #5b83a3;
+  --steel: #7a8a94;
+  --steel-light: #9aaab5;
   --sidebar-width: 280px;
 }
 
@@ -39,18 +43,18 @@ body {
 }
 
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 a:hover {
-  color: var(--gold-light);
+  color: var(--accent-hover);
 }
 
 ::selection {
-  background: var(--red);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 ::-webkit-scrollbar {
@@ -70,7 +74,24 @@ a:hover {
   background: var(--text-muted);
 }
 
-/* ========== SIDEBAR ========== */
+/* ─── TIPOGRAFÍA INDUSTRIAL ─── */
+h1, h2, h3, h4, h5, h6,
+.sidebar-logo h1,
+.nav-item,
+.section-title,
+.mission-category-title,
+.rules-group-header,
+.tier-name,
+.staff-card h4,
+.guide-card h3,
+.card h3,
+.hero-badge {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── SIDEBAR ─── */
 .sidebar {
   position: fixed;
   top: 0;
@@ -137,6 +158,9 @@ a:hover {
   transition: all 0.2s;
   border-left: 3px solid transparent;
   cursor: pointer;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .nav-item:hover {
@@ -145,9 +169,9 @@ a:hover {
 }
 
 .nav-item.active {
-  color: var(--red);
-  border-left-color: var(--red);
-  background: rgba(192, 57, 43, 0.08);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(91, 131, 163, 0.08);
   font-weight: 600;
 }
 
@@ -190,19 +214,20 @@ a:hover {
 }
 
 .btn-ip {
-  background: var(--red);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-ip:hover {
-  background: var(--red-hover);
+  background: var(--accent-hover);
 }
 
 .btn-ip.copied {
   background: #27ae60;
+  color: #fff;
 }
 
-/* ========== HAMBURGER (mobile) ========== */
+/* ─── HAMBURGER (mobile) ─── */
 .hamburger {
   display: none;
   position: fixed;
@@ -214,7 +239,7 @@ a:hover {
   color: var(--text-primary);
   width: 42px;
   height: 42px;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 1.2rem;
   align-items: center;
@@ -237,7 +262,7 @@ a:hover {
   z-index: 999;
 }
 
-/* ========== MAIN CONTENT ========== */
+/* ─── MAIN CONTENT ─── */
 .main {
   margin-left: var(--sidebar-width);
   flex: 1;
@@ -254,22 +279,26 @@ a:hover {
   display: block;
 }
 
+/* ─── HERO ─── */
 .hero {
   position: relative;
   padding: 80px 48px;
-  background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
   overflow: hidden;
 }
 
-.hero::before {
-  content: '';
+.hero-watermark {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(192,57,43,0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 80%;
+  background: url('../assets/images/Bellator_Sinfondo.png') no-repeat center;
+  background-size: contain;
+  opacity: 0.06;
+  filter: grayscale(1);
   pointer-events: none;
 }
 
@@ -281,12 +310,12 @@ a:hover {
 .hero-badge {
   display: inline-block;
   padding: 4px 12px;
-  border: 1px solid var(--red);
-  border-radius: 4px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--red);
+  color: var(--accent);
   margin-bottom: 16px;
   font-weight: 600;
 }
@@ -296,10 +325,13 @@ a:hover {
   font-weight: 800;
   margin-bottom: 12px;
   line-height: 1.2;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .hero h2 span {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .hero p {
@@ -332,13 +364,13 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--red);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-primary:hover {
-  background: var(--red-hover);
-  color: #fff;
+  background: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 .btn-outline {
@@ -348,11 +380,11 @@ a:hover {
 }
 
 .btn-outline:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* ========== CONTENT SECTIONS ========== */
+/* ─── CONTENT SECTIONS ─── */
 .content {
   padding: 48px;
   max-width: 900px;
@@ -371,7 +403,7 @@ a:hover {
   display: inline-block;
   width: 4px;
   height: 24px;
-  background: var(--red);
+  background: var(--accent);
   border-radius: 2px;
 }
 
@@ -381,7 +413,7 @@ a:hover {
   margin-bottom: 32px;
 }
 
-/* Cards grid */
+/* ─── CARDS / PLACAS (con remaches) ─── */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -392,15 +424,19 @@ a:hover {
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 24px;
-  transition: all 0.3s;
+  transition: border-color 0.3s;
+  background-image:
+    radial-gradient(circle 2.5px at 10px 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at 10px calc(100% - 10px), var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), var(--border-color) 100%, transparent 100%);
+  background-repeat: no-repeat;
 }
 
 .card:hover {
-  border-color: var(--red);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  border-color: var(--accent);
 }
 
 .card-icon {
@@ -420,7 +456,7 @@ a:hover {
   line-height: 1.6;
 }
 
-/* Staff cards */
+/* ─── STAFF ─── */
 .staff-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -431,15 +467,20 @@ a:hover {
 .staff-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 24px;
   text-align: center;
-  transition: all 0.3s;
+  transition: border-color 0.3s;
+  background-image:
+    radial-gradient(circle 2.5px at 10px 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at 10px calc(100% - 10px), var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), var(--border-color) 100%, transparent 100%);
+  background-repeat: no-repeat;
 }
 
 .staff-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .staff-avatar {
@@ -452,8 +493,7 @@ a:hover {
 }
 
 .staff-avatar.gold { border-color: var(--gold); }
-.staff-avatar.silver { border-color: #a0a0a0; }
-.staff-avatar.bronze { border-color: #cd7f32; }
+.staff-avatar.admin-avatar { border-color: var(--admin); }
 
 .staff-card h4 {
   font-size: 0.95rem;
@@ -469,10 +509,9 @@ a:hover {
 }
 
 .staff-role.owner { color: var(--gold); }
-.staff-role.admin { color: #a0a0a0; }
-.staff-role.mod { color: #cd7f32; }
+.staff-role.admin-role { color: var(--admin); }
 
-/* Rules list */
+/* ─── RULES LIST ─── */
 .rules-list {
   list-style: none;
   margin: 24px 0;
@@ -483,34 +522,55 @@ a:hover {
   border-left: 3px solid var(--border-color);
   margin-bottom: 8px;
   background: var(--bg-card);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 6px 6px 0;
   font-size: 0.9rem;
   line-height: 1.6;
   transition: border-color 0.2s;
 }
 
 .rules-list li:hover {
-  border-left-color: var(--red);
+  border-left-color: var(--accent);
 }
 
 .rules-list li .rule-num {
-  color: var(--red);
+  color: var(--accent);
   font-weight: 700;
   margin-right: 8px;
 }
 
-/* Guides */
+/* ─── RULES GROUPS ─── */
+.rules-group {
+  margin-bottom: 32px;
+}
+
+.rules-group-header {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ─── GUIDES ─── */
 .guide-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 24px;
   margin-bottom: 16px;
-  transition: all 0.2s;
+  transition: border-color 0.2s;
+  background-image:
+    radial-gradient(circle 2.5px at 10px 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at 10px calc(100% - 10px), var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), var(--border-color) 100%, transparent 100%);
+  background-repeat: no-repeat;
 }
 
 .guide-card:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 
 .guide-card h3 {
@@ -534,7 +594,7 @@ a:hover {
   margin-top: 12px;
 }
 
-/* Donations */
+/* ─── DONATIONS ─── */
 .donation-tiers {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -545,17 +605,22 @@ a:hover {
 .tier-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 28px 24px;
   text-align: center;
-  transition: all 0.3s;
+  transition: border-color 0.3s;
   position: relative;
   overflow: hidden;
+  background-image:
+    radial-gradient(circle 2.5px at 10px 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at 10px calc(100% - 10px), var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), var(--border-color) 100%, transparent 100%);
+  background-repeat: no-repeat;
 }
 
 .tier-card.featured {
-  border-color: var(--gold);
-  box-shadow: 0 0 20px rgba(212, 160, 23, 0.1);
+  border-color: var(--accent);
 }
 
 .tier-card.featured::before {
@@ -563,8 +628,8 @@ a:hover {
   position: absolute;
   top: 12px;
   right: -28px;
-  background: var(--gold);
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-text);
   font-size: 0.6rem;
   font-weight: 700;
   padding: 4px 32px;
@@ -573,8 +638,7 @@ a:hover {
 }
 
 .tier-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .tier-name {
@@ -586,7 +650,7 @@ a:hover {
 .tier-price {
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--gold);
+  color: var(--accent);
   margin: 12px 0;
 }
 
@@ -613,20 +677,26 @@ a:hover {
 
 .tier-features li::before {
   content: '✓';
-  color: var(--gold);
+  color: var(--accent);
   font-weight: 700;
 }
 
-/* Server info box */
+/* ─── SERVER INFO BOX (con remaches) ─── */
 .server-info {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 24px;
   margin: 24px 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
+  background-image:
+    radial-gradient(circle 2.5px at 10px 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) 10px, var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at 10px calc(100% - 10px), var(--border-color) 100%, transparent 100%),
+    radial-gradient(circle 2.5px at calc(100% - 10px) calc(100% - 10px), var(--border-color) 100%, transparent 100%);
+  background-repeat: no-repeat;
 }
 
 .info-item {
@@ -649,7 +719,7 @@ a:hover {
 .info-item .value.online { color: #27ae60; }
 .info-item .value.offline { color: var(--text-muted); }
 
-/* Status indicator */
+/* ─── STATUS INDICATOR ─── */
 .status-indicator {
   display: inline-flex;
   align-items: center;
@@ -673,7 +743,7 @@ a:hover {
   background: var(--text-muted);
 }
 
-/* ========== PAGE HEADER ========== */
+/* ─── PAGE HEADER ─── */
 .page-header {
   padding: 48px 48px 24px;
 }
@@ -690,10 +760,129 @@ a:hover {
 }
 
 .page-header .breadcrumb span {
-  color: var(--red);
+  color: var(--accent);
 }
 
-/* ========== RESPONSIVE ========== */
+/* ─── MISSION TABLE ─── */
+.mission-category {
+  margin-bottom: 40px;
+}
+
+.mission-category-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mission-cat-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.mission-cat-badge.starter { background: #c0392b; color: #fff; }
+.mission-cat-badge.weapon { background: var(--gold); color: #000; }
+.mission-cat-badge.central { background: #2c3e50; color: #fff; }
+.mission-cat-badge.board { background: var(--text-muted); color: #fff; }
+.mission-cat-badge.weekly { background: #8e44ad; color: #fff; }
+.mission-cat-badge.build { background: #27ae60; color: #fff; }
+.mission-cat-badge.craft { background: var(--accent); color: var(--accent-text); }
+.mission-cat-badge.mil { background: #7f8c37; color: #fff; }
+.mission-cat-badge.endgame { background: #c0392b; color: #fff; }
+
+.mission-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mission-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px 110px;
+  gap: 0;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.15s;
+}
+
+.mission-row:last-child {
+  border-bottom: none;
+}
+
+.mission-row:hover:not(.header) {
+  background: var(--bg-card);
+}
+
+.mission-row.header {
+  background: var(--bg-card);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.col-npc {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.col-name {
+  color: var(--text-primary);
+}
+
+.col-diff {
+  text-align: center;
+  font-weight: 600;
+}
+
+.col-type {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.diff-bambi {
+  color: var(--text-muted);
+}
+
+.diff-adv {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .mission-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+  .mission-row.header {
+    display: none;
+  }
+  .col-npc, .col-name, .col-diff, .col-type {
+    text-align: left;
+  }
+  .col-diff, .col-type {
+    display: inline-block;
+    width: auto;
+  }
+  .col-diff::before { content: "Dificultad: "; color: var(--text-muted); font-weight: 400; }
+  .col-type::before { content: "Tipo: "; color: var(--text-muted); font-weight: 400; }
+}
+
+/* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
   .hamburger {
     display: flex;
@@ -738,141 +927,7 @@ a:hover {
   }
 }
 
-/* ========== RULES GROUPS ========== */
-.rules-group {
-  margin-bottom: 32px;
-}
-
-.rules-group-header {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-  padding: 10px 16px;
-  background: var(--bg-card);
-  border-left: 3px solid var(--red);
-  border-radius: 0 6px 6px 0;
-}
-
-/* ========== MISSION TABLE ========== */
-.mission-category {
-  margin-bottom: 40px;
-}
-
-.mission-category-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.mission-cat-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 3px;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.mission-cat-badge.starter { background: #c0392b; color: #fff; }
-.mission-cat-badge.weapon { background: #d4a017; color: #000; }
-.mission-cat-badge.central { background: #2c3e50; color: #fff; }
-.mission-cat-badge.board { background: #555; color: #fff; }
-.mission-cat-badge.weekly { background: #8e44ad; color: #fff; }
-.mission-cat-badge.build { background: #27ae60; color: #fff; }
-.mission-cat-badge.craft { background: #2980b9; color: #fff; }
-.mission-cat-badge.mil { background: #7f8c37; color: #fff; }
-.mission-cat-badge.endgame { background: #c0392b; color: #fff; }
-
-.mission-table {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.mission-row {
-  display: grid;
-  grid-template-columns: 140px 1fr 90px 110px;
-  gap: 0;
-  padding: 10px 16px;
-  font-size: 0.82rem;
-  align-items: center;
-  border-bottom: 1px solid var(--border-color);
-  transition: background 0.15s;
-}
-
-.mission-row:last-child {
-  border-bottom: none;
-}
-
-.mission-row:hover:not(.header) {
-  background: var(--bg-card);
-}
-
-.mission-row.header {
-  background: var(--bg-card);
-  font-weight: 700;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.col-npc {
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.col-name {
-  color: var(--text-primary);
-}
-
-.col-diff {
-  text-align: center;
-  font-weight: 600;
-}
-
-.col-type {
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-}
-
-.diff-bambi {
-  color: var(--text-muted);
-}
-
-.diff-adv {
-  color: var(--gold);
-}
-
-@media (max-width: 768px) {
-  .mission-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 12px 16px;
-  }
-  .mission-row.header {
-    display: none;
-  }
-  .col-npc, .col-name, .col-diff, .col-type {
-    text-align: left;
-  }
-  .col-diff, .col-type {
-    display: inline-block;
-    width: auto;
-  }
-  .col-diff::before { content: "Dificultad: "; color: var(--text-muted); font-weight: 400; }
-  .col-type::before { content: "Tipo: "; color: var(--text-muted); font-weight: 400; }
-}
-
-/* ========== ANIMATIONS ========== */
+/* ─── ANIMATIONS ─── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }

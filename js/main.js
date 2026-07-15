@@ -105,19 +105,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   counters.forEach(el => observer.observe(el));
 
-  // ── Server status simulation ──
+  // ── Server status from Battlemetrics ──
+  const SERVER_BM_ID = '39482380';
   const statusDot = document.getElementById('status-dot');
   const statusText = document.getElementById('status-text');
   const playersEl = document.getElementById('players-count');
+  const versionEl = document.getElementById('server-version');
 
-  if (statusDot && statusText) {
-    statusDot.className = 'status-dot online';
-    statusText.textContent = 'Online';
-    statusText.className = 'value online';
+  async function fetchServerStatus() {
+    try {
+      const res = await fetch(`https://api.battlemetrics.com/servers/${SERVER_BM_ID}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const attrs = data.data.attributes;
 
-    if (playersEl) {
-      const simulatedPlayers = Math.floor(Math.random() * 30) + 15;
-      playersEl.textContent = `${simulatedPlayers}/60`;
+      const online = attrs.status === 'online';
+
+      if (statusDot && statusText) {
+        statusDot.className = online ? 'status-dot online' : 'status-dot offline';
+        statusText.textContent = online ? 'Online' : 'Offline';
+        statusText.className = online ? 'value online' : 'value offline';
+      }
+
+      if (playersEl) {
+        playersEl.textContent = `${attrs.players}/${attrs.maxPlayers}`;
+      }
+
+      if (versionEl) {
+        versionEl.textContent = attrs.details.version;
+      }
+    } catch {
+      if (statusDot && statusText) {
+        statusDot.className = 'status-dot offline';
+        statusText.textContent = 'Sin conexión';
+        statusText.className = 'value offline';
+      }
+      if (playersEl) playersEl.textContent = '--/--';
     }
   }
+
+  fetchServerStatus();
+  setInterval(fetchServerStatus, 5000);
 });
